@@ -1,5 +1,3 @@
-# IO Structures
-
 ## `RunConfiguration` (client → engine)
 
 ### Go
