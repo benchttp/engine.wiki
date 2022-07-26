@@ -1,4 +1,6 @@
-## `RunConfiguration` (client → engine)
+## `RunConfiguration`
+
+<blockquote>client → engine</blockquote>
 
 ### Go
 
@@ -54,7 +56,9 @@ output:
   template: "{{ stats.Max }}" # string (Go templating syntax)
 ```
 
-## `RunResult` (engine → client)
+## `RunResult`
+
+<blockquote>engine → client</blockquote>
 
 ### Go
 
@@ -96,7 +100,9 @@ type RunResult struct {
 
 ```
 
-## `RunProgress` (engine → client)
+## `RunProgress`
+
+<blockquote>engine → client</blockquote>
 
 ### Go
 
