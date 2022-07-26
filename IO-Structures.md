@@ -2,9 +2,9 @@
 
 ## `RunConfiguration` (client → engine)
 
-<details>
-<summary>Go</summary>
-<pre lang="go">
+### Go
+
+```go
 // RunResult is the overall result of a Benchttp run.
 type Config struct {
 	Request struct {
@@ -13,6 +13,7 @@ type Config struct {
 		Header http.Header
 		Body   Body
 	}
+
 	Runner struct {
 		Requests       int
 		Concurrency    int
@@ -20,16 +21,17 @@ type Config struct {
 		RequestTimeout time.Duration
 		GlobalTimeout  time.Duration
 	}
+
 	Output struct {
 		Silent   bool
 		Template string
 	}
 }
-</pre>
-</details>
-<details>
-<summary>YAML</summary>
-<pre lang="yaml">
+```
+
+### YAML
+
+```yaml
 request:
   method: GET # string
   url: https://a.b.com # string
@@ -41,25 +43,28 @@ request:
   body:
     type: raw # only "raw" accepted
     content: '{"key0":"val0","key1":"val1"}' # string
+
 runner:
   requests: 100      # number (integer)
   concurrency: 1     # number (integer)
   interval: 50ms     # string (Go parsable time.Duration)
   requestTimeout: 2s # string (Go parsable time.Duration)
   globalTimeout: 60s # string (Go parsable time.Duration)
+
 output:
   silent: true # string
   template: "{{ stats.Max }}" # string (Go templating syntax)
-</pre>
-</details>
+```
 
 ## `RunResult` (engine → client)
 
-<details>
-<summary>Go</summary>
-<pre lang="go">
+### Go
+
+```go
 // RunResult is the overall result of a Benchttp run.
 type RunResult struct {
+	// MetricsAggregate is an aggregate of metrics
+	// from recorded request results.
 	MetricsAggregate struct {
 		Min, Max, Mean, StdDev    time.Duration
 		Deciles                   map[int]float64
@@ -67,7 +72,9 @@ type RunResult struct {
 		StatusCodeDistribution    map[string]int
 		RequestEventsDistribution map[requester.Event]int
 	}
-	Tests struct {
+
+	// Test is the result of the tests ran on the metrics.
+	Test struct {
 		GlobalPass bool
 		Results    []struct {
 			Name   string
@@ -75,6 +82,8 @@ type RunResult struct {
 			Reason string
 		}
 	}
+
+	// Metadata gathers meta information about the Run.
 	Metadata struct {
 		Config     config.Global
 		FinishedAt time.Time
@@ -83,16 +92,17 @@ type RunResult struct {
 			Name string // or "Type"
 			Time time.Time
 		}
+		// Hardware struct{} // TODO
 	}
 }
-</pre>
-</details>
+
+```
 
 ## `RunProgress` (engine → client)
 
-<details>
-<summary>Go</summary>
-<pre lang="go">
+### Go
+
+```go
 // RunProgress represents the progression of a benchmark at a given time.
 type RunProgress struct {
     // Done reflects whether the run is over
@@ -115,5 +125,4 @@ type RunProgress struct {
     // Elapsed is the time elapsed since the run started
     Elapsed time.Duration
 }
-</pre>
-</details>
+```
