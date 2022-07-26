@@ -5,8 +5,8 @@
 ### Go
 
 ```go
-// RunResult is the overall result of a Benchttp run.
-type Config struct {
+// RunConfiguration is the configuration for a Benchttp Run
+type RunConfiguration struct {
 	Request struct {
 		Method string
 		URL    *url.URL
