@@ -1,0 +1,119 @@
+# IO Structures
+
+## `RunConfiguration` (client → engine)
+
+<details>
+<summary>Go</summary>
+<pre lang="go">
+// RunResult is the overall result of a Benchttp run.
+type Config struct {
+	Request struct {
+		Method string
+		URL    *url.URL
+		Header http.Header
+		Body   Body
+	}
+	Runner struct {
+		Requests       int
+		Concurrency    int
+		Interval       time.Duration
+		RequestTimeout time.Duration
+		GlobalTimeout  time.Duration
+	}
+	Output struct {
+		Silent   bool
+		Template string
+	}
+}
+</pre>
+</details>
+<details>
+<summary>YAML</summary>
+<pre lang="yaml">
+request:
+  method: GET # string
+  url: https://a.b.com # string
+  queryParams: # Map<string, string>
+    fib: 30
+  header: # Map<string, string[]>
+    key0: [val0, val1]
+    key1: [val0]
+  body:
+    type: raw # only "raw" accepted
+    content: '{"key0":"val0","key1":"val1"}' # string
+runner:
+  requests: 100      # number (integer)
+  concurrency: 1     # number (integer)
+  interval: 50ms     # string (Go parsable time.Duration)
+  requestTimeout: 2s # string (Go parsable time.Duration)
+  globalTimeout: 60s # string (Go parsable time.Duration)
+output:
+  silent: true # string
+  template: "{{ stats.Max }}" # string (Go templating syntax)
+</pre>
+</details>
+
+## `RunResult` (engine → client)
+
+<details>
+<summary>Go</summary>
+<pre lang="go">
+// RunResult is the overall result of a Benchttp run.
+type RunResult struct {
+	MetricsAggregate struct {
+		Min, Max, Mean, StdDev    time.Duration
+		Deciles                   map[int]float64
+		NumRequestFailures        int
+		StatusCodeDistribution    map[string]int
+		RequestEventsDistribution map[requester.Event]int
+	}
+	Tests struct {
+		GlobalPass bool
+		Results    []struct {
+			Name   string
+			Pass   bool
+			Reason string
+		}
+	}
+	Metadata struct {
+		Config     config.Global
+		FinishedAt time.Time
+		StartedAt  time.Time
+		RunEvents  []struct {
+			Name string // or "Type"
+			Time time.Time
+		}
+	}
+}
+</pre>
+</details>
+
+## `RunProgress` (engine → client)
+
+<details>
+<summary>Go</summary>
+<pre lang="go">
+// RunProgress represents the progression of a benchmark at a given time.
+type RunProgress struct {
+    // Done reflects whether the run is over
+    Done bool
+
+    // Error reflects any internal error occurring during the run
+    Error error
+
+    // DoneCount is the current count of requests done
+    DoneCount int
+
+    // MaxCount is the maximum number of requests to do
+    // (equal to Config.Runner.Requests)
+    MaxCount int
+
+    // Timeout is the global timeout for the run
+    // (equal to Config.Runner.GlobalTimeout)
+    Timeout time.Duration
+
+    // Elapsed is the time elapsed since the run started
+    Elapsed time.Duration
+}
+</pre>
+</details>
