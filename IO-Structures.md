@@ -70,11 +70,13 @@ type RunResult struct {
 	MetricsAggregate struct {
 		Min, Max, Mean, StdDev, Median time.Duration
 		Deciles                        map[int]time.Duration
-		NumRequestFailures             int
 		StatusCodeDistribution         map[string]int
 		RequestEventsDistribution      map[requester.Event]int
 		Records                        []struct{
 			ResponseTime time.Duration
+		}
+		RequestFailures                []struct{
+			Reason string
 		}
 	}
 
