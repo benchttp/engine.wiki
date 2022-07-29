@@ -73,7 +73,7 @@ type RunResult struct {
 			Deciles                        map[int]time.Duration
 		}
 		StatusCodeDistribution         map[string]int
-		RequestEventTimes              map[requester.Event][timeStats]time.duration
+		RequestEventTimes              map[requester.Event][string]time.duration
 		Records                        []struct{
 			ResponseTime time.Duration
 		}
