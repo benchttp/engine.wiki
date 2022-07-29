@@ -68,8 +68,7 @@ type RunResult struct {
 	// MetricsAggregate is an aggregate of metrics
 	// from recorded request results.
 	MetricsAggregate struct {
-		Min, Max, Mean, StdDev, Median time.Duration
-		Deciles                        map[int]time.Duration
+		ResponseTimes                  timestats.Stats
 		StatusCodeDistribution         map[string]int
 		RequestEventsDistribution      map[requester.Event]int
 		Records                        []struct{
