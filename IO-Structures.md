@@ -73,6 +73,7 @@ type RunResult struct {
 			Deciles                        map[int]time.Duration
 		}
 		StatusCodeDistribution         map[string]int
+		// for instance ["TLSHandshakeDone"]["min"]
 		RequestEventTimes              map[requester.Event][string]time.duration
 		Records                        []struct{
 			ResponseTime time.Duration
