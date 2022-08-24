@@ -73,7 +73,7 @@ type RunResult struct {
 			Min, Max, Mean, Median, StdDev time.Duration
 			Deciles                        map[int]time.Duration
 		}
-		StatusCodeDistribution         map[string]int
+		StatusCodesDistribution        map[string]int
 		RequestEventTimes              map[requester.Event]TimeStats
 		Records                        []struct{
 			ResponseTime time.Duration
