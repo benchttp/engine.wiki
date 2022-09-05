@@ -76,8 +76,8 @@ tests:
 ### Go
 
 ```go
-// RunResult is the overall result of a Benchttp run.
-type RunResult struct {
+// RunReport is the overall result of a Benchttp run.
+type RunReport struct {
 	// Metrics is an aggregate of metrics
 	// from recorded request results.
 	Metrics struct {
