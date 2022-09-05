@@ -57,7 +57,7 @@ tests:
   - name: minimum response time # string
     field: MIN                  # MEAN | MIN | MAX | FAILURE_COUNT | SUCCESS_COUNT | TOTAL_COUNT
     predicate: GT               # EQ | NEQ | GT | GTE | LT | LTE
-    target: 80ms                # string | Go duration (string)
+    target: 80ms                # number (int) | string (Go parsable time.Duration)
   - name: maximum response time
     field: MAX
     predicate: LTE
