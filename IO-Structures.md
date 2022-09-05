@@ -103,11 +103,12 @@ type RunResult struct {
 		Config     config.Global
 		FinishedAt time.Time
 		StartedAt  time.Time
-		RunEvents  []struct {
-			Name string // or "Type"
-			Time time.Time
-		}
-		// Hardware struct{} // TODO
+		// TODO:
+		// RunEvents  []struct {
+		//	Name string // or "Type"
+		//	Time time.Time
+		// }
+		// Hardware struct{}
 	}
 }
 
