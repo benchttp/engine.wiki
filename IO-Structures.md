@@ -69,7 +69,7 @@ tests:
 
 ```
 
-## `RunResult`
+## `RunReport`
 
 <blockquote>engine → client</blockquote>
 
@@ -78,31 +78,23 @@ tests:
 ```go
 // RunResult is the overall result of a Benchttp run.
 type RunResult struct {
-	// MetricsAggregate is an aggregate of metrics
+	// Metrics is an aggregate of metrics
 	// from recorded request results.
-	MetricsAggregate struct {
-                // TimeStats type
-		ResponseTimes                  struct{
-			Min, Max, Mean, Median, StdDev time.Duration
-			Deciles                        map[int]time.Duration
-		}
-		StatusCodesDistribution        map[string]int
-		RequestEventTimes              map[requester.Event]TimeStats
-		Records                        []struct{
-			ResponseTime time.Duration
-		}
-		RequestFailures                []struct{
-			Reason string
-		}
+	Metrics struct {
+		ResponseTimes           TimeStats
+		RequestEventTimes       TimeStats
+		StatusCodesDistribution map[int]int
+		Records                 []struct{ ResponseTime time.Duration }
+		RequestFailures         []struct{ Reason string }
 	}
 
-	// Test is the result of the tests ran on the metrics.
-	Test struct {
-		GlobalPass bool
-		Results    []struct {
-			Name   string
+	// Tests is the result of the tests ran on the metrics.
+	Tests struct {
+		Pass    bool
+		Results []struct {
+			Input   tests.Case
 			Pass   bool
-			Reason string
+			Summary string
 		}
 	}
 
@@ -117,6 +109,13 @@ type RunResult struct {
 		}
 		// Hardware struct{} // TODO
 	}
+}
+
+type TimeStats struct{
+	Min, Max, Mean StdDev time.Duration
+	Median                time.Duration
+	Deciles               []time.Duration
+	Quartiles             []time.Duration
 }
 
 ```
