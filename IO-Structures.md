@@ -113,7 +113,7 @@ type RunResult struct {
 }
 
 type TimeStats struct{
-	Min, Max, Mean StdDev time.Duration
+	Min, Max, Mean, StdDev time.Duration
 	Median                time.Duration
 	Deciles               []time.Duration
 	Quartiles             []time.Duration
