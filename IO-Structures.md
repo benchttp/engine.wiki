@@ -22,9 +22,11 @@ type RunConfiguration struct {
 		GlobalTimeout  time.Duration
 	}
 
-	Output struct {
-		Silent   bool
-		Template string
+	Tests []struct {
+		Name      string
+		Field     Field
+		Predicate Predicate
+		Target    int | time.Duration
 	}
 }
 ```
@@ -51,9 +53,20 @@ runner:
   requestTimeout: 2s # string (Go parsable time.Duration)
   globalTimeout: 60s # string (Go parsable time.Duration)
 
-output:
-  silent: true # string
-  template: "{{ stats.Max }}" # string (Go templating syntax)
+tests:
+  - name: minimum response time # string
+    field: MIN                  # MEAN | MIN | MAX | FAILURE_COUNT | SUCCESS_COUNT | TOTAL_COUNT
+    predicate: GT               # EQ | NEQ | GT | GTE | LT | LTE
+    target: 80ms                # string | Go duration (string)
+  - name: maximum response time
+    field: MAX
+    predicate: LTE
+    target: 120ms
+  - name: 100% availability
+    field: FAILURE_COUNT
+    predicate: EQ
+    target: 0
+
 ```
 
 ## `RunResult`
