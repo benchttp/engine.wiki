@@ -42,7 +42,8 @@ request:
   method: GET # string
   url: https://a.b.com # string
   queryParams: # Map<string, string>
-    fib: 30
+    page: 3    # number (int)
+    sort: asc  # string ("asc" or "desc")
   header: # Map<string, string[]>
     key0: [val0, val1]
     key1: [val0]
@@ -70,6 +71,9 @@ tests:
     field: FAILURE_COUNT
     predicate: EQ
     target: 0
+
+output:
+    silent: true    # boolean 
 
 ```
 
