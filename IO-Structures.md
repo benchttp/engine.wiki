@@ -89,8 +89,8 @@ type RunReport struct {
 	// Metrics is an aggregate of metrics
 	// from recorded request results.
 	Metrics struct {
-		ResponseTimes           timestats.TimeStats
-		RequestEventTimes       map[string]timestats.TimeStats
+		ResponseTimes           TimeStats
+		RequestEventTimes       map[string]TimeStats
 		StatusCodesDistribution map[int]int
 		Records                 []struct{ ResponseTime time.Duration }
 		RequestFailures         []struct{ Reason string }
