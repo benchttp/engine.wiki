@@ -59,7 +59,7 @@ runner:
   globalTimeout: 60s # string (Go parsable time.Duration)
 
 output:
-    silent: true    # boolean 
+    silent: true    # bool
 
 tests:
   - name: minimum response time # string
@@ -89,8 +89,8 @@ type RunReport struct {
 	// Metrics is an aggregate of metrics
 	// from recorded request results.
 	Metrics struct {
-		ResponseTimes           TimeStats
-		RequestEventTimes       TimeStats
+		ResponseTimes           timestats.TimeStats
+		RequestEventTimes       map[string]timestats.TimeStats
 		StatusCodesDistribution map[int]int
 		Records                 []struct{ ResponseTime time.Duration }
 		RequestFailures         []struct{ Reason string }
@@ -100,7 +100,7 @@ type RunReport struct {
 	Tests struct {
 		Pass    bool
 		Results []struct {
-			Input   tests.Case
+			Input  tests.Case
 			Pass   bool
 			Summary string
 		}
@@ -108,9 +108,9 @@ type RunReport struct {
 
 	// Metadata gathers meta information about the Run.
 	Metadata struct {
-		Config     config.Global
-		FinishedAt time.Time
-		StartedAt  time.Time
+		Config         config.Global
+		FinishedAt     time.Time
+		TotalDuration  time.Duration
 		// TODO:
 		// RunEvents  []struct {
 		//	Name string // or "Type"
@@ -121,10 +121,9 @@ type RunReport struct {
 }
 
 type TimeStats struct{
-	Min, Max, Mean, StdDev time.Duration
-	Median                time.Duration
-	Deciles               []time.Duration
-	Quartiles             []time.Duration
+	Min, Max, Mean, Median, StdDev    time.Duration
+	Deciles                           []time.Duration
+	Quartiles                         []time.Duration
 }
 
 ```
