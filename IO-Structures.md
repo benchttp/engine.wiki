@@ -5,8 +5,8 @@
 ### Go
 
 ```go
-// RunConfiguration is the configuration for a Benchttp Run
-type RunConfiguration struct {
+// Global is the global configuration for a Benchttp Run
+type Global struct {
 	Request struct {
 		Method string
 		URL    *url.URL
@@ -22,11 +22,15 @@ type RunConfiguration struct {
 		GlobalTimeout  time.Duration
 	}
 
+	Output struct {
+		Silent    bool
+	} 
+
 	Tests []struct {
 		Name      string
-		Field     Field
+		Field     metrics.Field
 		Predicate Predicate
-		Target    int | time.Duration
+		Target    metrics.Value
 	}
 }
 ```
