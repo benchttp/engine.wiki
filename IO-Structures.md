@@ -58,6 +58,9 @@ runner:
   requestTimeout: 2s # string (Go parsable time.Duration)
   globalTimeout: 60s # string (Go parsable time.Duration)
 
+output:
+    silent: true    # boolean 
+
 tests:
   - name: minimum response time # string
     field: MIN                  # MEAN | MIN | MAX | FAILURE_COUNT | SUCCESS_COUNT | TOTAL_COUNT
@@ -71,9 +74,6 @@ tests:
     field: FAILURE_COUNT
     predicate: EQ
     target: 0
-
-output:
-    silent: true    # boolean 
 
 ```
 
