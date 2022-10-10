@@ -1,5 +1,5 @@
 Fields are based on the
-[`RunReport`](https://github.com/benchttp/cobaye/pulls) structure:
+[`RunReport`](https://github.com/benchttp/engine/wiki/IO-Structures#runreport) structure:
 they represent the path from its root to a specific metric.
 
 ## Available fields
