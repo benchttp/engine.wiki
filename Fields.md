@@ -12,7 +12,7 @@ Note: field names are case-insensitive.
 | `RequestEventTimes.<request event>.<statistic>` | Statistic value for a specific request event (see <a href="#request-event-fields">Request event fields</a>, <a href="#statistics-fields">Statistics fields</a>) | `RequestEventTimes.GotFirstResponseByte.Max` |
 | `StatusCode.<xxx>`                             | Count of status code `<xxx>`                                                                                                                                 | `StatusCode.418`                             |
 | `RequestTotalCount`                             | Count of requests made                                                                                                                                           |
-| `RequestSuccessCount`                           | Count of successful requests )                                                                                                                                |
+| `RequestSuccessCount`                           | Count of successful requests                                                                                                                                  |
 | `RequestFailureCount`                           | Count of failing requests. Note: only unexpected errors such as a connection failure count. For instance a bad http code remains a successful request)        |
 
 ### Statistics fields
