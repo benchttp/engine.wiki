@@ -1,5 +1,5 @@
-Fields are based on the
-[`RunReport`](https://github.com/benchttp/engine/wiki/IO-Structures#runreport) structure:
+Fields are based on the structure of
+[`RunReport.Metrics`](https://github.com/benchttp/engine/wiki/IO-Structures#runreport):
 they represent the path from its root to a specific metric.
 
 ## Available fields
