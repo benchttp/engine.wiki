@@ -5,8 +5,8 @@
 ### Go
 
 ```go
-// Global is the global configuration for a Benchttp Run
-type Global struct {
+// Config is the global configuration for a Benchttp Run
+type Config struct {
 	Request struct {
 		Method string
 		URL    *url.URL
@@ -21,10 +21,6 @@ type Global struct {
 		RequestTimeout time.Duration
 		GlobalTimeout  time.Duration
 	}
-
-	Output struct {
-		Silent    bool
-	} 
 
 	Tests []struct {
 		Name      string
@@ -58,20 +54,18 @@ runner:
   requestTimeout: 2s # string (Go parsable time.Duration)
   globalTimeout: 60s # string (Go parsable time.Duration)
 
-output:
-    silent: true    # bool
 
 tests:
   - name: minimum response time # string
-    field: MIN                  # MEAN | MIN | MAX | FAILURE_COUNT | SUCCESS_COUNT | TOTAL_COUNT
+    field: ResponseTimes.Min    # See available fields in the Wiki
     predicate: GT               # EQ | NEQ | GT | GTE | LT | LTE
     target: 80ms                # number (int) | string (Go parsable time.Duration)
   - name: maximum response time
-    field: MAX
+    field: ResponseTimes.Max
     predicate: LTE
     target: 120ms
   - name: 100% availability
-    field: FAILURE_COUNT
+    field: RequestFailureCount
     predicate: EQ
     target: 0
 
