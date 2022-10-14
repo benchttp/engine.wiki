@@ -38,8 +38,7 @@ request:
   method: GET # string
   url: https://a.b.com # string
   queryParams: # Map<string, string>
-    page: 3    # number (int)
-    sort: asc  # string ("asc" or "desc")
+    key: value # any key-value pair
   header: # Map<string, string[]>
     key0: [val0, val1]
     key1: [val0]
