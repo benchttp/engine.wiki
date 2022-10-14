@@ -38,7 +38,7 @@ request:
   method: GET # string
   url: https://a.b.com # string
   queryParams: # Map<string, string>
-    key: value # any key-value pair
+    key: value # key-value pair, key is a string, value is a valid encoded query parameters
   header: # Map<string, string[]>
     key0: [val0, val1]
     key1: [val0]
